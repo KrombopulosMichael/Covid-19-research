@@ -1,3 +1,4 @@
+<!DOCTYPE html>
 <html lang="en">
 
 <head>
@@ -20,74 +21,57 @@ https://krombopulosmichael.github.io/Covid-19-research/ -->
 					referrerPolicy="no-referrer-when-downgrade"></a></div>
 	</noscript>
 	<!-- End of Statcounter Code -->
-	<script type="text/javascript">
-		const loadJSON = (successFn, pathV, errorFn) => {
-			var o_X = new XMLHttpRequest();
-			o_X.overrideMimeType("application/json");
-			o_X.open('GET', pathV, true);
-			o_X.onreadystatechange = () => {
-				if (o_X.readyState == 4 && o_X.status == "200") {
-					successFn(o_X.responseText);
-				} else {
-					if (errorFn === undefined) {
-						errorFn = (o_X) => console.log(o_X);
-					}
-					errorFn(o_X);
-				}
-			};
-			o_X.send(null);
-		}
-		const parseJSON = (responseText) => {
-			const v = JSON.parse(responseText);
-			const mainElement = document.createElement("main");
-			const headerElement = document.createElement("header");
-			const h1Element = document.createElement("h1");
-			h1Element.textContent = "COVID-19 Research Articles";
-			headerElement.appendChild(h1Element);
-			const categories = [];
-			v.Articles.forEach(item => {
-				item.Category.forEach(category => {
-					if (!categories.includes(category)) {
-						categories.push(category);
-					}
-				});
-			});
-
-			categories.forEach(category => {
-				const articles = v.Articles.filter(item => item.Category.includes(category));
-				articles.sort((articleA, articleB) => {
-					return new Date(articleB.Date) - new Date(articleA.Date);
-				});
-				const articleElement = document.createElement("article");
-				const h2Element = document.createElement("h2");
-				h2Element.textContent = category;
-				articleElement.appendChild(h2Element);
-				articles.forEach(item => {
-					const pElement = document.createElement("p");
-					const articleURL = document.createElement("a");
-					articleURL.href = item.ArticleURL;
-					articleURL.textContent = "Link";
-					pElement.appendChild(articleURL);
-					pElement.innerHTML += ` <strong${item.Category.includes('Preprint') ? ' class="preprint"' : ''}>${item.Date}</strong> ${item.Text}`;
-					if(item.Twitter){
-						const twitterLink = document.createElement("a");
-						twitterLink.href = item.Twitter;
-						twitterLink.innerHTML = "<sup>*</sup>";
-						pElement.appendChild(twitterLink);
-					}
-					articleElement.appendChild(pElement);
-				});
-				mainElement.appendChild(articleElement);
-			});
-			document.body.appendChild(headerElement);
-			document.body.appendChild(mainElement);
-		}
-		loadJSON(parseJSON, 'data/article.json');
-	</script>
+	<script src="articles.js" defer></script>
 	<title>COVID-19 Research Articles</title>
 </head>
 
 <body>
+	<header>
+		<h1>COVID-19 Research Articles</h1>
+	</header>
+	<main class="research-layout">
+		<aside class="filter-panel" aria-labelledby="filter-heading">
+			<div class="filter-heading">
+				<h2 id="filter-heading">Filters</h2>
+				<button type="button" id="clear-filters" disabled>Clear filters</button>
+			</div>
+			<section class="filter-section" aria-labelledby="category-heading">
+				<h3 id="category-heading">Categories</h3>
+				<label for="category-search" class="visually-hidden">Find a category</label>
+				<input type="search" id="category-search" placeholder="Find a category…" autocomplete="off" disabled>
+				<fieldset class="match-mode">
+					<legend>Match selected categories</legend>
+					<label><input type="radio" name="match-mode" value="any" checked> Any (OR)</label>
+					<label><input type="radio" name="match-mode" value="all"> All (AND)</label>
+				</fieldset>
+				<p id="selection-summary" class="muted">No categories selected</p>
+				<div id="category-list" class="category-list" role="group" aria-label="Categories"></div>
+				<p id="no-categories" class="muted" hidden>No matching categories.</p>
+			</section>
+			<section class="filter-section country-section" aria-labelledby="country-heading">
+				<h3 id="country-heading">Author countries</h3>
+				<label for="country-search" class="visually-hidden">Find a country</label>
+				<input type="search" id="country-search" placeholder="Find a country…" autocomplete="off" disabled>
+				<fieldset class="match-mode">
+					<legend>Match selected countries</legend>
+					<label><input type="radio" name="country-match-mode" value="any" checked> Any (OR)</label>
+					<label><input type="radio" name="country-match-mode" value="all"> All (AND)</label>
+				</fieldset>
+				<p id="country-summary" class="muted">No countries selected</p>
+				<div id="country-list" class="category-list" role="group" aria-label="Author countries"></div>
+				<p id="no-countries" class="muted" hidden>No matching countries.</p>
+			</section>
+		</aside>
+		<section class="article-results" aria-labelledby="results-heading">
+			<div class="results-heading">
+				<h2 id="results-heading">Articles</h2>
+				<p id="result-count" class="muted" role="status">Loading articles…</p>
+			</div>
+			<div id="active-filters" class="category-tags" aria-label="Selected filters" hidden></div>
+			<div id="article-list"></div>
+			<p id="empty-results" hidden>No articles match these filters.</p>
+		</section>
+	</main>
 </body>
 
 </html>

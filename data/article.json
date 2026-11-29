@@ -11330,7 +11330,7 @@
 				"Vaccination",
 				"Immune response",
 				"Transmission",
-				"Infection",
+				"Heart",
 				"Myocarditis",
 				"Massive study",
 				"Review"
@@ -11345,7 +11345,7 @@
 				"USA",
 				"Brain",
 				"Long COVID",
-				"Self‐reported"
+				"Self-reported"
 			]
 		},
 		{
@@ -11806,7 +11806,6 @@
 			"Twitter": "https://x.com/Yash25571056/status/1988834447219888160",
 			"Category": [
 				"Brazil",
-				"",
 				"Brain",
 				"Long COVID",
 				"Susceptibility",
