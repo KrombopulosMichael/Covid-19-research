@@ -12303,6 +12303,24 @@
 				"Immune response",
 				"Viral persistence"
 			]
+		},
+		{
+			"ArticleURL": "https://doi.org/10.1001/jamainternmed.2024.2007",
+			"Date": "2024-06-07",
+			"Text": "The STOP-PASC double-blind randomized controlled trial investigated whether a 15-day course of nirmatrelvir–ritonavir (Paxlovid) improved Long COVID symptoms in 155 adults, of whom 102 received Paxlovid and 53 received placebo plus ritonavir. Participants were predominantly vaccinated (98.7%), with a mean interval of 17.5 months since their initial SARS-CoV-2 infection. At 10 weeks, combined symptom scores were similar (7.62 versus 7.69; p = 0.69), with no significant treatment benefit for the primary endpoint. Altered taste (61.8% versus 7.5%) and diarrhea (43.1% versus 35.8%) were more common with Paxlovid. The study was limited by early termination, modest sample size, clinical heterogeneity, late treatment initiation, potentially insufficient treatment duration, subjective outcome measurements and possible unblinding. No SARS-CoV-2 RNA was detected in baseline stool specimens, and other potential viral reservoirs were not examined. Consequently, the findings do not exclude viral persistence as a cause of Long COVID or the possibility that antiviral treatment might benefit selected patients with demonstrated viral persistence.",
+			"Twitter": "https://x.com/deaneckles/status/1799170023996395986",
+			"Category": [
+				"Brain",
+				"Long COVID",
+				"Viral persistence",
+				"Gastrointestinal",
+				"Treatment",
+				"Detection",
+				"Pain",
+				"Omicron",
+				"Self-reported",
+				"Paxlovid"
+			]
 		}
 	]
 }
