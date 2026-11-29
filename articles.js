@@ -75,9 +75,11 @@ function splitFilters(item) {
 }
 
 function makeGroup(key, summaryId, radioName, singular, plural) {
+	const list = document.getElementById(`${key}-list`);
 	return {
 		key, singular, plural,
-		list: document.getElementById(`${key}-list`),
+		list,
+		panel: list.closest('details'),
 		search: document.getElementById(`${key}-search`),
 		summary: document.getElementById(summaryId),
 		empty: document.getElementById(key === 'category' ? 'no-categories' : 'no-countries'),
@@ -110,7 +112,8 @@ function makeTag(group, value, active = false) {
 		toggleFilter(group, value);
 		if (!tag.isConnected || tag.closest('[hidden]')) {
 			const input = group.inputs.get(value);
-			if (input && !input.closest('[hidden]')) input.focus();
+			if (!group.panel.open) group.panel.querySelector('summary').focus();
+			else if (input && !input.closest('[hidden]')) input.focus();
 			else group.search.focus();
 		}
 	});
@@ -177,7 +180,7 @@ function matchesGroup(group, values) {
 function updateResults() {
 	for (const group of filterGroups) {
 		for (const [value, input] of group.inputs) input.checked = group.selected.has(value);
-		group.summary.textContent = group.selected.size ? `${group.selected.size} selected` : `No ${group.plural} selected (show all)`;
+		group.summary.textContent = `${group.selected.size} selected`;
 	}
 	updateClearButton();
 	activeFilters.replaceChildren(...filterGroups.flatMap(group => [...group.selected].map(value => makeTag(group, value, true))));
@@ -255,8 +258,9 @@ clearFilters.addEventListener('click', () => {
 		filterOptions(group);
 	}
 	updateResults();
-	if (!groups.category.search.disabled) groups.category.search.focus();
-	else if (!groups.country.search.disabled) groups.country.search.focus();
+	const group = filterGroups.find(group => group.panel.open && !group.search.disabled);
+	if (group) group.search.focus();
+	else filterGroups[0].panel.querySelector('summary').focus();
 });
 
 fetch('data/article.json')

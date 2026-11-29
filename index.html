@@ -35,32 +35,40 @@ https://krombopulosmichael.github.io/Covid-19-research/ -->
 				<h2 id="filter-heading">Filters</h2>
 				<button type="button" id="clear-filters" disabled>Clear filters</button>
 			</div>
-			<section class="filter-section" aria-labelledby="category-heading">
-				<h3 id="category-heading">Categories</h3>
-				<label for="category-search" class="visually-hidden">Find a category</label>
-				<input type="search" id="category-search" placeholder="Find a category…" autocomplete="off" disabled>
-				<fieldset class="match-mode">
-					<legend>Match selected categories</legend>
-					<label><input type="radio" name="match-mode" value="any" checked> Any (OR)</label>
-					<label><input type="radio" name="match-mode" value="all"> All (AND)</label>
-				</fieldset>
-				<p id="selection-summary" class="muted">No categories selected</p>
-				<div id="category-list" class="category-list" role="group" aria-label="Categories"></div>
-				<p id="no-categories" class="muted" hidden>No matching categories.</p>
-			</section>
-			<section class="filter-section country-section" aria-labelledby="country-heading">
-				<h3 id="country-heading">Author countries</h3>
-				<label for="country-search" class="visually-hidden">Find a country</label>
-				<input type="search" id="country-search" placeholder="Find a country…" autocomplete="off" disabled>
-				<fieldset class="match-mode">
-					<legend>Match selected countries</legend>
-					<label><input type="radio" name="country-match-mode" value="any" checked> Any (OR)</label>
-					<label><input type="radio" name="country-match-mode" value="all"> All (AND)</label>
-				</fieldset>
-				<p id="country-summary" class="muted">No countries selected</p>
-				<div id="country-list" class="category-list" role="group" aria-label="Author countries"></div>
-				<p id="no-countries" class="muted" hidden>No matching countries.</p>
-			</section>
+			<details class="filter-section" open>
+				<summary class="filter-section-toggle">
+					<span class="filter-section-title" id="category-heading">Categories</span>
+					<span id="selection-summary" class="muted">0 selected</span>
+				</summary>
+				<div class="filter-section-content">
+					<label for="category-search" class="visually-hidden">Find a category</label>
+					<input type="search" id="category-search" placeholder="Find a category…" autocomplete="off" disabled>
+					<fieldset class="match-mode">
+						<legend>Match selected categories</legend>
+						<label><input type="radio" name="match-mode" value="any" checked> Any (OR)</label>
+						<label><input type="radio" name="match-mode" value="all"> All (AND)</label>
+					</fieldset>
+					<div id="category-list" class="category-list" role="group" aria-label="Categories"></div>
+					<p id="no-categories" class="muted" hidden>No matching categories.</p>
+				</div>
+			</details>
+			<details class="filter-section country-section" open>
+				<summary class="filter-section-toggle">
+					<span class="filter-section-title" id="country-heading">Author countries</span>
+					<span id="country-summary" class="muted">0 selected</span>
+				</summary>
+				<div class="filter-section-content">
+					<label for="country-search" class="visually-hidden">Find a country</label>
+					<input type="search" id="country-search" placeholder="Find a country…" autocomplete="off" disabled>
+					<fieldset class="match-mode">
+						<legend>Match selected countries</legend>
+						<label><input type="radio" name="country-match-mode" value="any" checked> Any (OR)</label>
+						<label><input type="radio" name="country-match-mode" value="all"> All (AND)</label>
+					</fieldset>
+					<div id="country-list" class="category-list" role="group" aria-label="Author countries"></div>
+					<p id="no-countries" class="muted" hidden>No matching countries.</p>
+				</div>
+			</details>
 		</aside>
 		<section class="article-results" aria-labelledby="results-heading">
 			<div class="results-heading">

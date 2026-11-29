@@ -83,8 +83,32 @@ input[type='search'] {
 .match-mode legend { color: var(--muted-color); font-size: .82rem; margin-bottom: .25rem; }
 .match-mode label { display: inline-flex; gap: .25rem; align-items: center; margin-right: .5rem; }
 .muted { color: var(--muted-color); font-size: .85rem; margin: 0; }
-.filter-section { display: flex; flex-direction: column; gap: .5rem; flex-shrink: 0; min-width: 0; }
-.filter-section h3 { margin: 0; font-size: 1rem; }
+.filter-section { flex-shrink: 0; min-width: 0; }
+.filter-section-toggle {
+	display: flex;
+	align-items: center;
+	gap: .5rem;
+	padding: .3rem .2rem;
+	border-radius: .25rem;
+	cursor: pointer;
+	list-style: none;
+}
+.filter-section-toggle::-webkit-details-marker { display: none; }
+.filter-section-toggle::before {
+	content: '';
+	width: .45rem;
+	height: .45rem;
+	flex-shrink: 0;
+	border-right: 2px solid var(--muted-color);
+	border-bottom: 2px solid var(--muted-color);
+	transform: rotate(-45deg);
+	margin-right: .2rem;
+}
+.filter-section[open] > .filter-section-toggle::before { transform: rotate(45deg); }
+.filter-section-toggle:hover { background: var(--light-accent-color); }
+.filter-section-title { font-weight: 700; font-size: 1rem; flex: 1; }
+.filter-section-toggle .muted { text-align: right; }
+.filter-section-content { display: flex; flex-direction: column; gap: .5rem; padding-top: .5rem; }
 .country-section { border-top: 1px solid var(--border-color); padding-top: .75rem; }
 .category-list { overflow-y: auto; min-height: 0; max-height: min(17rem, 30vh); }
 .country-tag { --accent-color: #8fcac3; --light-accent-color: rgba(143, 202, 195, .13); color: var(--accent-color); }
